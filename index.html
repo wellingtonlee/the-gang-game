@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boons & Curses Randomizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        .container {
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .boon-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .boon-btn:hover {
+            background-color: #45a049;
+        }
+
+        .curse-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .curse-btn:hover {
+            background-color: #da190b;
+        }
+
+        .result {
+            min-height: 150px;
+            padding: 20px;
+            border: 2px solid #555;
+            border-radius: 5px;
+            background-color: #333;
+            display: none;
+            position: relative;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            margin-top: 0;
+            color: #f0f0f0;
+        }
+
+        .result.boon h3 {
+            color: #4CAF50;
+        }
+
+        .result.curse h3 {
+            color: #f44336;
+        }
+
+        .result p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .pin-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: 2px solid #666;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .pin-btn:hover {
+            border-color: #999;
+            color: #999;
+        }
+
+        .pin-btn.pinned {
+            background-color: #ffd700;
+            border-color: #ffd700;
+            color: #000;
+        }
+
+        .pinned-items {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .pinned-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .pinned-item {
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 5px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .pinned-item.boon {
+            border-color: #4CAF50;
+        }
+
+        .pinned-item.curse {
+            border-color: #f44336;
+        }
+
+        .pinned-item h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+        }
+
+        .pinned-item.boon h4 {
+            color: #4CAF50;
+        }
+
+        .pinned-item.curse h4 {
+            color: #f44336;
+        }
+
+        .pinned-item p {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #ccc;
+            margin: 0;
+        }
+
+        .unpin-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .unpin-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #999;
+        }
+
+        .empty-pinned {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .poker-legend {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-top: 30px;
+        }
+
+        .poker-legend h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .hand-rankings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .hand-rank {
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 5px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .hand-rank:hover {
+            border-color: #777;
+        }
+
+        .rank-number {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .rank-number.worst {
+            background: linear-gradient(45deg, #f44336, #da190b);
+        }
+
+        .rank-number.best {
+            background: linear-gradient(45deg, #ffd700, #ffcc00);
+            color: #000;
+        }
+
+        .hand-info {
+            flex: 1;
+        }
+
+        .hand-name {
+            font-weight: bold;
+            color: #f0f0f0;
+            margin-bottom: 5px;
+        }
+
+        .hand-example {
+            font-size: 12px;
+            color: #bbb;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card {
+            display: inline-block;
+            padding: 2px 4px;
+            margin: 0 1px;
+            background: #fff;
+            color: #000;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .card.red {
+            color: #d32f2f;
+        }
+
+        .card.black {
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Boons & Curses Randomizer</h1>
+
+        <div class="buttons">
+            <button class="boon-btn" onclick="getRandomBoon()">Get Random Boon</button>
+            <button class="curse-btn" onclick="getRandomCurse()">Get Random Curse</button>
+        </div>
+
+        <div id="result" class="result">
+            <button id="pin-btn" class="pin-btn" onclick="togglePin()" title="Pin/Unpin this item">📌</button>
+            <h3 id="result-title"></h3>
+            <p id="result-description"></p>
+        </div>
+    </div>
+
+    <div id="pinned-section" class="pinned-items" style="display: none;">
+        <h2>Pinned Items</h2>
+        <div id="pinned-grid" class="pinned-grid">
+            <div class="empty-pinned">No pinned items yet. Pin boons or curses to keep them visible!</div>
+        </div>
+    </div>
+
+    <div class="poker-legend">
+        <h2>Poker Hand Rankings (Worst to Best)</h2>
+        <div class="hand-rankings">
+            <div class="hand-rank">
+                <div class="rank-number worst">1</div>
+                <div class="hand-info">
+                    <div class="hand-name">High Card</div>
+                    <div class="hand-example">
+                        <span class="card red">A♥</span>
+                        <span class="card black">J♠</span>
+                        <span class="card red">9♦</span>
+                        <span class="card black">7♣</span>
+                        <span class="card red">4♥</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">2</div>
+                <div class="hand-info">
+                    <div class="hand-name">One Pair</div>
+                    <div class="hand-example">
+                        <span class="card black">A♠</span>
+                        <span class="card red">A♥</span>
+                        <span class="card black">K♣</span>
+                        <span class="card red">7♦</span>
+                        <span class="card black">4♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">3</div>
+                <div class="hand-info">
+                    <div class="hand-name">Two Pair</div>
+                    <div class="hand-example">
+                        <span class="card black">A♠</span>
+                        <span class="card red">A♥</span>
+                        <span class="card black">K♣</span>
+                        <span class="card red">K♦</span>
+                        <span class="card black">7♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">4</div>
+                <div class="hand-info">
+                    <div class="hand-name">Three of a Kind</div>
+                    <div class="hand-example">
+                        <span class="card black">A♠</span>
+                        <span class="card red">A♥</span>
+                        <span class="card black">A♣</span>
+                        <span class="card red">K♦</span>
+                        <span class="card black">7♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">5</div>
+                <div class="hand-info">
+                    <div class="hand-name">Straight</div>
+                    <div class="hand-example">
+                        <span class="card black">10♠</span>
+                        <span class="card red">J♥</span>
+                        <span class="card black">Q♣</span>
+                        <span class="card red">K♦</span>
+                        <span class="card black">A♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">6</div>
+                <div class="hand-info">
+                    <div class="hand-name">Flush</div>
+                    <div class="hand-example">
+                        <span class="card red">A♥</span>
+                        <span class="card red">J♥</span>
+                        <span class="card red">9♥</span>
+                        <span class="card red">7♥</span>
+                        <span class="card red">4♥</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">7</div>
+                <div class="hand-info">
+                    <div class="hand-name">Full House</div>
+                    <div class="hand-example">
+                        <span class="card black">A♠</span>
+                        <span class="card red">A♥</span>
+                        <span class="card black">A♣</span>
+                        <span class="card red">K♦</span>
+                        <span class="card black">K♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">8</div>
+                <div class="hand-info">
+                    <div class="hand-name">Four of a Kind</div>
+                    <div class="hand-example">
+                        <span class="card black">A♠</span>
+                        <span class="card red">A♥</span>
+                        <span class="card black">A♣</span>
+                        <span class="card red">A♦</span>
+                        <span class="card black">K♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number">9</div>
+                <div class="hand-info">
+                    <div class="hand-name">Straight Flush</div>
+                    <div class="hand-example">
+                        <span class="card black">9♠</span>
+                        <span class="card black">10♠</span>
+                        <span class="card black">J♠</span>
+                        <span class="card black">Q♠</span>
+                        <span class="card black">K♠</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hand-rank">
+                <div class="rank-number best">10</div>
+                <div class="hand-info">
+                    <div class="hand-name">Royal Flush</div>
+                    <div class="hand-example">
+                        <span class="card black">10♠</span>
+                        <span class="card black">J♠</span>
+                        <span class="card black">Q♠</span>
+                        <span class="card black">K♠</span>
+                        <span class="card black">A♠</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modifiers = {
+            "boons": [
+                {
+                    "title": "Informant",
+                    "id": 1,
+                    "description": "One of you shows one other player one of your pocket cards."
+                },
+                {
+                    "title": "Getaway Driver",
+                    "id": 2,
+                    "description": "One of you shares with everyone which hand ranking (high card to royal flush) your hand currently has."
+                },
+                {
+                    "title": "Investor",
+                    "id": 3,
+                    "description": "Immediately after dealing pocket cards: Each of you shares with everyone how many \"face cards\" (J, Q, K) you have in your pocket."
+                },
+                {
+                    "title": "Mastermind",
+                    "id": 4,
+                    "description": "Choose a card value (2 to A). One of you shares with everyone how many pocket cards they have of this value."
+                },
+                {
+                    "title": "Hacker",
+                    "id": 5,
+                    "description": "One of you draws one extra pocket card from the deck, then places one of your pocket cards face down on the discard pile."
+                },
+                {
+                    "title": "Coordinator",
+                    "id": 6,
+                    "description": "Immediately after dealing pocket cards: Each of you simultaneously passes one of your pocket cards to your neighbor on your left."
+                },
+                {
+                    "title": "Jack",
+                    "id": 7,
+                    "description": "One of you adds this cards to your pocket then places one of your other pocket cards face down on the discard pile. The Jack card counts as a J, but does not belong to any suit."
+                },
+                {
+                    "title": "Math Whiz",
+                    "id": 8,
+                    "description": "Immediately after dealing pocket cards: Each of you shares with everyone the sum of the value of your pocket cards. 2 to 10 have the values 2 to 10. J, Q, K have a value of 10. A has a value of 11."
+                },
+                {
+                    "title": "Con Artist",
+                    "id": 9,
+                    "description": "Immediately after dealing pocket cards: After you have all looked at your pocket cards, shuffle everyone's pocket cards face down and redistribute them."
+                },
+                {
+                    "title": "Muscle",
+                    "id": 10,
+                    "description": "One of you gains the following ability: Your hand beats every other hand of the same rank."
+                }
+            ],
+            "curses": [
+                {
+                    "title": "Quick Access",
+                    "id": 1,
+                    "description": "Immediately after dealing pocket cards: Do not distribute white chips! Immediately move onto Round 2 and reveal the first three community cards."
+                },
+                {
+                    "title": "Noise Sensors",
+                    "id": 2,
+                    "description": "Immediately after dealing pocket cards: Flip the 1-star chips from Rounds 1, 2, 3 to the dark side. These chips cannot change owners after they have been taken from the center of the table."
+                },
+                {
+                    "title": "Motion Detector",
+                    "id": 3,
+                    "description": "If at least one of the community cards in Round 2 is a J, Q, or K, the following occurs: The player who has the white 1-star chip (from Round 1) must put their pocket cards face down on the discard pile and draw new pocket cards from the deck."
+                },
+                {
+                    "title": "Retina Scan",
+                    "id": 4,
+                    "description": "Before the player with the highest-value red chip reveals their hand in the showdown: All other players must confer and agree together on a card value (2 to A) that they believe that player has in their pocket cards. If their guess is wrong, this heist fails."
+                },
+                {
+                    "title": "Hasty Getaway",
+                    "id": 5,
+                    "description": "There is no distribution of orange chips in round 3! After Round 2, reveal the fourth community card and go straight to Round 4."
+                },
+                {
+                    "title": "Ventilation Shaft",
+                    "id": 6,
+                    "description": "Immediately after dealing pocket cards: Flip the highest-value chips for Rounds 1, 2, and 3 to the dark side. These chips cannot change owners after they have been taken from the center of the table."
+                },
+                {
+                    "title": "Laser Tripwires",
+                    "id": 7,
+                    "description": "If none of the community cards in Round 2 is a J, Q, or K, the following occurs: The player who has the highest-value white chip (from Round 1) must put their pocket cards face down in the discard pile and draw new pocket cards from the deck."
+                },
+                {
+                    "title": "Blackout",
+                    "id": 8,
+                    "description": "At the beginning of Round 2: All players discard chips from Round 1. At the beginning of Round 3: All players discard chips from Round 2. At the beginning of Round 4, All players discard chips from Round 3."
+                },
+                {
+                    "title": "Fingerprint Scan",
+                    "id": 9,
+                    "description": "Before the player with the highest-value red chip reveals their hand to the showdown: All other players must confer and agree together on what they believe that player's hand ranking (high card to royal flush) is. If their guess is wrong, this heist fails."
+                },
+                {
+                    "title": "Security Cameras",
+                    "id": 10,
+                    "description": "Immediately after dealing pocket cards: Each of you receives one additional pocket card. You each play with three pocket cards."
+                }
+            ]
+        };
+
+        let currentItem = null;
+        let currentType = null;
+        let pinnedItems = JSON.parse(localStorage.getItem('pinnedItems')) || [];
+
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function displayResult(item, type) {
+            const resultDiv = document.getElementById('result');
+            const titleElement = document.getElementById('result-title');
+            const descriptionElement = document.getElementById('result-description');
+            const pinBtn = document.getElementById('pin-btn');
+
+            currentItem = item;
+            currentType = type;
+
+            titleElement.textContent = `#${item.id} - ${item.title}`;
+            descriptionElement.textContent = item.description;
+
+            resultDiv.className = `result show ${type}`;
+
+            // Update pin button state
+            const isCurrentlyPinned = pinnedItems.some(pinned => pinned.id === item.id && pinned.type === type);
+            pinBtn.className = isCurrentlyPinned ? 'pin-btn pinned' : 'pin-btn';
+        }
+
+        function togglePin() {
+            if (!currentItem || !currentType) return;
+
+            const existingIndex = pinnedItems.findIndex(pinned => 
+                pinned.id === currentItem.id && pinned.type === currentType
+            );
+
+            if (existingIndex >= 0) {
+                // Unpin
+                pinnedItems.splice(existingIndex, 1);
+                document.getElementById('pin-btn').className = 'pin-btn';
+            } else {
+                // Pin
+                pinnedItems.push({
+                    ...currentItem,
+                    type: currentType
+                });
+                document.getElementById('pin-btn').className = 'pin-btn pinned';
+            }
+
+            localStorage.setItem('pinnedItems', JSON.stringify(pinnedItems));
+            updatePinnedDisplay();
+        }
+
+        function unpinItem(id, type) {
+            const index = pinnedItems.findIndex(item => item.id === id && item.type === type);
+            if (index >= 0) {
+                pinnedItems.splice(index, 1);
+                localStorage.setItem('pinnedItems', JSON.stringify(pinnedItems));
+                updatePinnedDisplay();
+
+                // Update current pin button if this item is currently displayed
+                if (currentItem && currentItem.id === id && currentType === type) {
+                    document.getElementById('pin-btn').className = 'pin-btn';
+                }
+            }
+        }
+
+        function updatePinnedDisplay() {
+            const pinnedSection = document.getElementById('pinned-section');
+            const pinnedGrid = document.getElementById('pinned-grid');
+
+            if (pinnedItems.length === 0) {
+                pinnedSection.style.display = 'none';
+                pinnedGrid.innerHTML = '<div class="empty-pinned">No pinned items yet. Pin boons or curses to keep them visible!</div>';
+            } else {
+                pinnedSection.style.display = 'block';
+                pinnedGrid.innerHTML = pinnedItems.map(item => `
+                    <div class="pinned-item ${item.type}">
+                        <button class="unpin-btn" onclick="unpinItem(${item.id}, '${item.type}')" title="Unpin this item">×</button>
+                        <h4>#${item.id} - ${item.title}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getRandomBoon() {
+            const randomBoon = getRandomItem(modifiers.boons);
+            displayResult(randomBoon, 'boon');
+        }
+
+        function getRandomCurse() {
+            const randomCurse = getRandomItem(modifiers.curses);
+            displayResult(randomCurse, 'curse');
+        }
+
+        // Initialize pinned display on page load
+        updatePinnedDisplay();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+{
+    "boons": [
+        {
+            "title": "Informant",
+            "id": 1,
+            "description": "One of you shows one other player one of your pocket cards."
+        },
+        {
+            "title": "Getaway Driver",
+            "id": 2,
+            "description": "One of you shares with everyone which hand ranking (high card to royal flush) your hand currently has."
+        },
+        {
+            "title": "Investor",
+            "id": 3,
+            "description": "Immediately after dealing pocket cards: Each of you shares with everyone how many \"face cards\" (J, Q, K) you have in your pocket."
+        },
+        {
+            "title": "Mastermind",
+            "id": 4,
+            "description": "Choose a card value (2 to A). One of you shares with everyone how many pocket cards they have of this value."
+        },
+        {
+            "title": "Hacker",
+            "id": 5,
+            "description": "One of you draws one extra pocket card from the deck, then places one of your pocket cards face down on the discard pile."
+        },
+        {
+            "title": "Coordinator",
+            "id": 6,
+            "description": "Immediately after dealing pocket cards: Each of you simultaneously passes one of your pocket cards to your neighbor on your left."
+        },
+        {
+            "title": "Jack",
+            "id": 7,
+            "description": "One of you adds this cards to your pocket then places one of your other pocket cards face down on the discard pile. The Jack card counts as a J, but does not belong to any suit."
+        },
+        {
+            "title": "Math Whiz",
+            "id": 8,
+            "description": "Immediately after dealing pocket cards: Each of you shares with everyone the sum of the value of your pocket cards. 2 to 10 have the values 2 to 10. J, Q, K have a value of 10. A has a value of 11."
+        },
+        {
+            "title": "Con Artist",
+            "id": 9,
+            "description": "Immediately after dealing pocket cards: After you have all looked at your pocket cards, shuffle everyone's pocket cards face down and redistribute them."
+        },
+        {
+            "title": "Muscle",
+            "id": 10,
+            "description": "One of you gains the following ability: Your hand beats every other hand of the same rank."
+        }
+    ],
+    "curses": [
+        {
+            "title": "Quick Access",
+            "id": 1,
+            "description": "Immediately after dealing pocket cards: Do not distribute white chips! Immediately move onto Round 2 and reveal the first three community cards."
+        },
+        {
+            "title": "Noise Sensors",
+            "id": 2,
+            "description": "Immediately after dealing pocket cards: Flip the 1-star chips from Rounds 1, 2, 3 to the dark side. These chips cannot change owners after they have been taken from the center of the table."
+        },
+        {
+            "title": "Motion Detector",
+            "id": 3,
+            "description": "If at least one of the community cards in Round 2 is a J, Q, or K, the following occurs: The player who has the white 1-star chip (from Round 1) must put their pocket cards face down on the discard pile and draw new pocket cards from the deck."
+        },
+        {
+            "title": "Retina Scan",
+            "id": 4,
+            "description": "Before the player with the highest-value red chip reveals their hand in the showdown: All other players must confer and agree together on a card value (2 to A) that they believe that player has in their pocket cards. If their guess is wrong, this heist fails."
+        },
+        {
+            "title": "Hasty Getaway",
+            "id": 5,
+            "description": "There is no distribution of orange chips in round 3! After Round 2, reveal the fourth community card and go straight to Round 4."
+        },
+        {
+            "title": "Ventilation Shaft",
+            "id": 6,
+            "description": "Immediately after dealing pocket cards: Flip the highest-value chips for Rounds 1, 2, and 3 to the dark side. These chips cannot change owners after they have been taken from the center of the table."
+        },
+        {
+            "title": "Laser Tripwires",
+            "id": 7,
+            "description": "If none of the community cards in Round 2 is a J, Q, or K, the following occurs: The player who has the highest-value white chip (from Round 1) must put their pocket cards face down in the discard pile and draw new pocket cards from the deck."
+        },
+        {
+            "title": "Blackout",
+            "id": 8,
+            "description": "At the beginning of Round 2: All players discard chips from Round 1. At the beginning of Round 3: All players discard chips from Round 2. At the beginning of Round 4, All players discard chips from Round 3."
+        },
+        {
+            "title": "Fingerprint Scan",
+            "id": 9,
+            "description": "Before the player with the highest-value red chip reveals their hand to the showdown: All other players must confer and agree together on what they believe that player's hand ranking (high card to royal flush) is. If their guess is wrong, this heist fails."
+        },
+        {
+            "title": "Security Cameras",
+            "id": 10,
+            "description": "Immediately after dealing pocket cards: Each of you receives one additional pocket card. You each play with three pocket cards."
+        }
+    ]
+}
