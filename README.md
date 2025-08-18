@@ -13,3 +13,5 @@ Claude prompts:
 > Add a legend at the bottom that shows all the poker hand types and their rankings in order from worst to best with visual indicators.
 
 > Add the ID of the boon or curse at the top of the boon and curse cards.
+
+> Analyze the files in this directory. I want to add a tracker for scorekeeping on the web page that goes up to either 3 wins or 3 losses.
